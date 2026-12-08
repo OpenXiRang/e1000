@@ -1,0 +1,117 @@
+ip: e1000
+contract: { aw: 9, dw: 32 }
+base: 0x10023000
+size: 0x200
+regs:
+  - name: ctrl
+    offset: 0x000
+    desc: Device control (bit6 SLU, bit26 RST)
+    fields: [{ name: val, width: 32, sw: rw, hw: r, swmod: true, wrdata: true, reset: 0 }]
+  - name: status
+    offset: 0x008
+    desc: Device status (bit0 FD, bit1 LU, bits7:6 SPEED=1000Mb)
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: eerd
+    offset: 0x014
+    desc: EEPROM read trigger ({addr[15:8], start[0]})
+    fields: [{ name: val, width: 32, sw: w, hw: na, swmod: true, wrdata: true, reset: 0 }]
+  - name: eerd_val
+    offset: 0x018
+    desc: EEPROM read result ({data[31:16], done[4]})
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: icr
+    offset: 0x0C0
+    desc: Interrupt cause read (read clears pending causes)
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true, swacc: true }]
+  - name: ics
+    offset: 0x0C8
+    desc: Interrupt cause set W1S
+    fields: [{ name: val, width: 32, sw: w, hw: na, swmod: true, wrdata: true, reset: 0 }]
+  - name: ims
+    offset: 0x0D0
+    desc: Interrupt mask set W1S
+    fields: [{ name: val, width: 32, sw: w, hw: na, swmod: true, wrdata: true, reset: 0 }]
+  - name: imc
+    offset: 0x0D8
+    desc: Interrupt mask clear W1C
+    fields: [{ name: val, width: 32, sw: w, hw: na, swmod: true, wrdata: true, reset: 0 }]
+  - name: ims_rd
+    offset: 0x0DC
+    desc: Active interrupt mask readback
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: rctl
+    offset: 0x100
+    desc: Receive control (bit1 EN, bit15 BAM)
+    fields: [{ name: val, width: 32, sw: rw, hw: r, reset: 0 }]
+  - name: tctl
+    offset: 0x104
+    desc: Transmit control (bit1 EN, bit3 PSP)
+    fields: [{ name: val, width: 32, sw: rw, hw: r, reset: 0 }]
+  - name: rdbal
+    offset: 0x110
+    desc: RX descriptor base low address
+    fields: [{ name: val, width: 32, sw: rw, hw: r, reset: 0 }]
+  - name: rdlen
+    offset: 0x114
+    desc: RX descriptor ring length in bytes
+    fields: [{ name: val, width: 32, sw: rw, hw: r, reset: 0 }]
+  - name: rdh
+    offset: 0x118
+    desc: RX descriptor head index
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: rdt
+    offset: 0x11C
+    desc: RX descriptor tail index
+    fields: [{ name: val, width: 32, sw: rw, hw: r, reset: 0 }]
+  - name: tdbal
+    offset: 0x120
+    desc: TX descriptor base low address
+    fields: [{ name: val, width: 32, sw: rw, hw: r, reset: 0 }]
+  - name: tdlen
+    offset: 0x124
+    desc: TX descriptor ring length in bytes
+    fields: [{ name: val, width: 32, sw: rw, hw: r, reset: 0 }]
+  - name: tdh
+    offset: 0x128
+    desc: TX descriptor head index
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: tdt
+    offset: 0x12C
+    desc: TX descriptor tail index (triggers TX loopback DMA)
+    fields: [{ name: val, width: 32, sw: w, hw: na, swmod: true, wrdata: true, reset: 0 }]
+  - name: ral0
+    offset: 0x140
+    desc: Receive address low 32 bits
+    fields: [{ name: val, width: 32, sw: rw, hw: r, reset: 305419896 }]
+  - name: rah0
+    offset: 0x144
+    desc: Receive address high 16 bits and AV
+    fields: [{ name: val, width: 32, sw: rw, hw: r, reset: 2147502132 }]
+  - name: tx_data
+    offset: 0x150
+    desc: PIO transmit frame word push
+    fields: [{ name: val, width: 32, sw: w, hw: na, swmod: true, wrdata: true, reset: 0 }]
+  - name: rx_data
+    offset: 0x154
+    desc: PIO receive frame word readback
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: tx_pkts
+    offset: 0x160
+    desc: Transmitted packet counter
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: rx_pkts
+    offset: 0x164
+    desc: Received packet counter
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: arch_id
+    offset: 0x1F4
+    desc: Architecture identifier
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: cap
+    offset: 0x1F8
+    desc: Hardware capability mask
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: version
+    offset: 0x1FC
+    desc: IP version identifier
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]

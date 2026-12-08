@@ -1,0 +1,65 @@
+name: e1000
+version: 0.1.0
+spec: '0.3'
+kind: ip
+lang: bsv
+identity:
+  slug: e1000-xirang-bsv
+  display_name: Intel 82540EM Gigabit Ethernet NIC
+  summary: QEMU e1000 compatible Gigabit Ethernet controller with EERD EEPROM, IMS/IMC/ICR, MAC filter, loopback, and optional DMA.
+  category: network
+  subcategories:
+  - ethernet
+  - e1000
+  ip_family: e1000
+  integration_profile:
+  - apb4-slave
+  maturity: simulated
+contract:
+  version: 1
+  ctrl:
+    shape: flat
+    aw: 9
+    dw: 32
+  irq:
+  - name: irq
+    kind: level
+params:
+  ringDepth:
+    type: int
+    default: 8
+    range:
+    - 4
+    - 16
+    desc: TX and RX loopback ring buffer depth in 32-bit frames
+features:
+  dma:
+    type: bool
+    default: false
+    desc: Enable RegManager DMA fetch/store of TX/RX descriptor rings
+test:
+  extra:
+  - ringDepth: 16
+    dma: true
+  - ringDepth: 4
+    dma: false
+emit:
+- kind: bsv
+  package: E1000
+  module: mkE1000
+  config_type: E1000Cfg
+  interface: E1000Ifc
+  ctrl: regs
+  pins:
+  - name: dma
+    type: RegManager
+    targs:
+    - 32
+    - 32
+    when:
+      dma: true
+- kind: verilog-flat
+  bus: apb4
+deps:
+  hwcore: ^0.1
+  amba: ^0.1
