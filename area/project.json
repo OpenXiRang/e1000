@@ -5,8 +5,8 @@
   "design_name": "e1000",
   "description": "",
   "root_path": "/tmp/syn",
-  "created_at": "2026-12-08T16:16:07.095198+00:00",
-  "updated_at": "2026-12-08T16:16:07.095198+00:00",
+  "created_at": "2026-12-09T04:32:11.384794+00:00",
+  "updated_at": "2026-12-09T04:32:11.384794+00:00",
   "base_design": {
     "pdk": "ics55",
     "pdk_root": "/home/runner/.local/share/ecc/pdks/icsprout55/v1.10.102",
@@ -44,8 +44,8 @@
       "start_step": "Synth",
       "end_step": "Synth",
       "status": "success",
-      "created_at": "2026-12-08T16:16:07.095198+00:00",
-      "updated_at": "2026-12-08T16:16:28.791722+00:00",
+      "created_at": "2026-12-09T04:32:11.384794+00:00",
+      "updated_at": "2026-12-09T04:32:30.054810+00:00",
       "parameter_patch": {},
       "metrics_summary": {},
       "step_metrics": {}
