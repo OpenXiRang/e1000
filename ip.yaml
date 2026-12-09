@@ -2,7 +2,9 @@ name: e1000
 version: 0.1.0
 spec: '0.3'
 kind: ip
-lang: bsv
+lang:
+- bsv
+- bh
 identity:
   slug: e1000-xirang-bsv
   display_name: Intel 82540EM Gigabit Ethernet NIC

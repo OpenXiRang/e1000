@@ -1,0 +1,33 @@
+package E1000Frame(
+  e1000Status,
+  e1000EepromWord,
+  e1000NextIdx,
+  e1000FcsStep,
+  e1000FcsFinal
+) where
+
+import qualified Vector
+import Gf2
+
+e1000Status :: Bool -> Bit 32
+e1000Status linkUp = (0 :: Bit 24) ++ (0b10 :: Bit 2) ++ (0 :: Bit 4) ++ pack linkUp ++ pack linkUp
+
+e1000EepromWord :: Bit 8 -> Bit 32
+e1000EepromWord eIdx =
+  let ew :: Bit 16 = case eIdx of
+        0 -> 0x5254
+        1 -> 0x0012
+        _ -> 0x3456
+  in ew ++ (0x0010 :: Bit 16)
+
+e1000NextIdx :: Bit 32 -> Integer -> Bit 32
+e1000NextIdx idx nRing =
+  if idx + 1 >= fromInteger nRing then 0 else idx + 1
+
+e1000FcsStep :: Bit 32 -> Bit 32 -> Bit 32
+e1000FcsStep crc w =
+  let bytes :: Vector.Vector 4 (Bit 8) = unpack w
+  in crcBytes crc32IsoHdlc crc bytes
+
+e1000FcsFinal :: Bit 32 -> Bit 32
+e1000FcsFinal crc = crcFinal crc32IsoHdlc crc

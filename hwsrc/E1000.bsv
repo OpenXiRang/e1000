@@ -3,6 +3,7 @@ package E1000;
 import ConfigReg::*;
 import RegIf::*;
 import E1000Regs::*;
+import E1000Frame::*;
 
 typedef struct {
   Bool dma;
@@ -49,8 +50,7 @@ module mkE1000#(E1000Cfg cfg)(E1000Ifc#(aw, dw, ringDepth))
   Reg#(Bit#(32))         dPay    <- mkConfigReg(0);
   Reg#(Bit#(32))         dRxBuf  <- mkConfigReg(0);
 
-  Bool linkUp = (r.ctrl[6] == 1'b1);
-  Bit#(32) statusVal = { 24'b0, 2'b10, 4'b0, pack(linkUp), pack(linkUp) };
+  Bit#(32) statusVal = e1000Status(r.ctrl[6] == 1'b1);
 
   (* no_implicit_conditions, fire_when_enabled *)
   rule drive_regs;
@@ -79,9 +79,7 @@ module mkE1000#(E1000Cfg cfg)(E1000Ifc#(aw, dw, ringDepth))
     end else begin
       if (eerdPend[0]) begin
         eerdPend[0] <= False;
-        Bit#(8) eIdx = eerdIdx[0];
-        Bit#(16) ew = (eIdx == 8'h00) ? 16'h5254 : ((eIdx == 8'h01) ? 16'h0012 : 16'h3456);
-        eerdR <= { ew, 16'h0010 };
+        eerdR <= e1000EepromWord(eerdIdx[0]);
       end
       if (txPioP[0]) begin
         txPioP[0] <= False;
@@ -130,8 +128,8 @@ module mkE1000#(E1000Cfg cfg)(E1000Ifc#(aw, dw, ringDepth))
             rxWordR <= dPay;
             txPktsR <= txPktsR + 1;
             rxPktsR <= rxPktsR + 1;
-            tdhR    <= (tdhR + 1 >= fromInteger(nRing)) ? 0 : (tdhR + 1);
-            rdhR    <= (rdhR + 1 >= fromInteger(nRing)) ? 0 : (rdhR + 1);
+            tdhR    <= e1000NextIdx(tdhR, nRing);
+            rdhR    <= e1000NextIdx(rdhR, nRing);
             setIcr  = setIcr | 32'h81;
             dmaSt   <= EIdle;
           end
